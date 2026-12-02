@@ -1,0 +1,22 @@
+{
+  "name": "എന്റെ പറ്റ് ബുക്ക്",
+  "short_name": "പറ്റ് ബുക്ക്",
+  "description": "ലളിതവും സുരക്ഷിതവുമായ മലയാളം ക്യാഷ്ബുക്ക് & പറ്റ് ബുക്ക് ലെഡ്ജർ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#0f0f1a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

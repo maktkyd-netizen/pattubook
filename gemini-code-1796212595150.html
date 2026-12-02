@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html class="dark" lang="ml">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+  <meta name="theme-color" content="#0f0f1a"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <link rel="manifest" href="./manifest.json"/>
+  <title>എന്റെ പറ്റ് ബുക്ക്</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-secondary-fixed": "#001a1a", primary: "#ff2d78", "error-container": "#3d0f0f",
+            "surface-container-low": "#111118", "on-tertiary-fixed": "#1a1000", "on-primary-fixed": "#3d0020",
+            "surface-container-high": "#1e1e30", "on-surface": "#e8e0f0", "on-secondary-fixed-variant": "#004d4d",
+            "inverse-on-surface": "#0a0a12", "tertiary-fixed": "#fff0c0", "surface-tint": "#ff2d78",
+            "on-primary": "#1a0010", "secondary-fixed-dim": "#00e6b8", surface: "#0f0f1a",
+            "on-tertiary-container": "#fff0c0", "tertiary-fixed-dim": "#ffe04a", "on-tertiary": "#1a1000",
+            "outline-variant": "#302840", "on-background": "#e8e0f0", "surface-container": "#141422",
+            "secondary-container": "#004d3d", "on-error": "#1a0000", "secondary-fixed": "#c0fff4",
+            "on-error-container": "#ffa0a0", "on-secondary-container": "#c0fff4", error: "#ff4444",
+            background: "#0a0a12", "on-secondary": "#001a1a", "primary-fixed": "#ffe0ec",
+            "primary-container": "#b3004e", "surface-variant": "#1e1e30", "tertiary-container": "#665200",
+            "surface-dim": "#0f0f1a", "surface-container-lowest": "#0a0a12", "on-primary-container": "#ffe0ec",
+            "on-surface-variant": "#a098b0", "inverse-primary": "#8c0038", "surface-container-highest": "#28283e",
+            outline: "#5a5068", "on-tertiary-fixed-variant": "#665200", "surface-bright": "#1a1a2e",
+            "primary-fixed-dim": "#ff80aa", tertiary: "#ffe04a", secondary: "#00ffcc",
+            "on-primary-fixed-variant": "#8c0038", "inverse-surface": "#e8e0f0"
+          },
+          fontFamily: {
+            sans: ["Noto Sans Malayalam", "Inter", "sans-serif"],
+            numeric: ["Plus Jakarta Sans", "Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { width: 100vw; margin: 0; padding: 0; overscroll-behavior: none; min-height: 100dvh; font-family: 'Noto Sans Malayalam', 'Inter', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    select, select option { background-color: #141422 !important; color: #e8e0f0 !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+
+  <!-- GLOBAL TOP HEADER -->
+  <header id="main-header" class="fixed top-0 w-full z-40 bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)]">
+    <div class="h-28 px-3 flex flex-col justify-between py-1.5 max-w-2xl mx-auto">
+      <div class="flex items-center justify-between h-12">
+        <button type="button" onclick="openCompanyModal()" class="flex items-center gap-2 min-h-[44px] px-1 rounded-lg active:bg-surface-container cursor-pointer">
+          <div id="header-company-initial" class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-lg">എ</div>
+          <div class="flex flex-col text-left">
+            <div class="flex items-center gap-1">
+              <span id="header-company-name" class="text-base font-bold text-on-surface leading-tight truncate max-w-[160px]">എന്റെ പറ്റ് ബുക്ക്</span>
+              <span class="material-symbols-outlined text-[15px] text-primary">edit</span>
+            </div>
+            <span class="text-[11px] text-secondary font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> ഓഫ്‌ലൈൻ & സുരക്ഷിതം
+            </span>
+          </div>
+        </button>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="openWhatsAppPasteModal()" title="WhatsApp മെസ്സേജ് പേസ്റ്റ് ചെയ്യുക" class="h-9 px-2.5 flex items-center justify-center gap-1 rounded-full bg-secondary-container/70 text-secondary text-xs font-bold active:scale-95 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">content_paste_go</span>
+            <span>WA പേസ്റ്റ്</span>
+          </button>
+          <button type="button" onclick="openDonationModal(true)" title="സംഭാവന നൽകുക" class="w-9 h-9 flex items-center justify-center rounded-full bg-tertiary-container/40 text-tertiary active:scale-95 cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">volunteer_activism</span>
+          </button>
+          <button type="button" onclick="openCompanyModal()" title="സെറ്റിംഗ്സ് & ബാക്കപ്പ്" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant active:bg-surface-container cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]">settings</span>
+          </button>
+        </div>
+      </div>
+      <div class="h-11 flex items-center gap-2">
+        <div class="flex-1 h-10 bg-surface-container-low rounded-xl px-3 flex items-center gap-2 border border-outline-variant/40">
+          <span class="material-symbols-outlined text-outline text-[20px]">search</span>
+          <input id="global-search" oninput="handleGlobalSearch()" class="w-full bg-transparent border-0 outline-none text-xs text-on-surface placeholder:text-outline" placeholder="പേര്, ഫോൺ നമ്പർ, കുറിപ്പുകൾ എന്നിവ തിരയുക..." type="text"/>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INSTALL APP BANNER (ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ കാണിക്കുന്ന ബാനർ) -->
+  <div id="install-banner" class="hidden fixed top-28 inset-x-0 z-30 px-3 pt-1">
+    <div class="max-w-2xl mx-auto bg-primary-container/90 backdrop-blur-md text-on-primary-container px-3.5 py-2.5 rounded-xl shadow-lg flex items-center justify-between border border-primary/40">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[22px]">install_mobile</span>
+        <span class="text-xs font-bold">ഫോണിൽ ആപ്പ് ആയി ഇൻസ്റ്റാൾ ചെയ്യുക</span>
+      </div>
+      <button type="button" id="btn-install-app" class="px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-bold cursor-pointer">ഇൻസ്റ്റാൾ</button>
+    </div>
+  </div>
+
+  <!-- ADD TRANSACTION HEADER -->
+  <header id="tx-header" class="hidden fixed top-0 w-full z-40 bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.25)]">
+    <div class="h-16 px-3 flex items-center justify-between max-w-2xl mx-auto">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="switchView('parties')" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface active:bg-surface-container cursor-pointer">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <h1 class="text-lg font-bold text-on-surface truncate">പുതിയ ഇടപാട് ചേർക്കുക</h1>
+      </div>
+      <button type="button" onclick="openWhatsAppPasteModal()" class="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold flex items-center gap-1 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">content_paste_go</span>
+        <span>WA പേസ്റ്റ്</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="main-content" class="flex-1 flex flex-col relative w-full pt-28 pb-36 bg-surface max-w-2xl mx-auto">
+
+    <!-- VIEW 1: PARTIES -->
+    <div id="view-parties" class="view-section active">
+      <section class="px-3 pt-2 pb-2">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary">arrow_downward</span>നിങ്ങൾക്ക് കിട്ടാനുള്ളത്
+              </span>
+              <span id="kpi-cust-count" class="text-[11px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">0</span>
+            </div>
+            <div>
+              <div id="kpi-you-get" class="font-numeric text-2xl font-bold text-secondary tracking-tight">₹0</div>
+              <p class="text-[11px] text-on-surface-variant mt-0.5">ആകെ കിട്ടാനുള്ള തുക</p>
+            </div>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-error">arrow_upward</span>നിങ്ങൾ കൊടുക്കാനുള്ളത്
+              </span>
+              <span id="kpi-supp-count" class="text-[11px] bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-bold">0</span>
+            </div>
+            <div>
+              <div id="kpi-you-give" class="font-numeric text-2xl font-bold text-error tracking-tight">₹0</div>
+              <p class="text-[11px] text-on-surface-variant mt-0.5">ആകെ കൊടുക്കാനുള്ള തുക</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-3 py-1.5">
+        <div class="flex items-center bg-surface-container-low p-1 rounded-xl gap-1">
+          <button type="button" onclick="filterPartyTab('all', this)" class="party-tab-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-on-surface bg-surface-container-lowest shadow-sm transition-all cursor-pointer">എല്ലാവരും</button>
+          <button type="button" onclick="filterPartyTab('customer', this)" class="party-tab-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-on-surface-variant transition-all cursor-pointer">കസ്റ്റമേഴ്സ്</button>
+          <button type="button" onclick="filterPartyTab('supplier', this)" class="party-tab-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-on-surface-variant transition-all cursor-pointer">സപ്ലയേഴ്സ്</button>
+        </div>
+      </section>
+
+      <section id="parties-list-container" class="px-3 py-1.5 space-y-2 pb-16"></section>
+
+      <div class="fixed right-4 bottom-32 z-30">
+        <button type="button" onclick="openAddPartyModal()" class="h-11 px-4 rounded-full bg-primary text-on-primary shadow-lg flex items-center gap-1.5 text-sm font-bold active:scale-95 transition-transform cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">person_add</span>
+          <span>പുതിയ കക്ഷി</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 2: CASHBOOK -->
+    <div id="view-cashbook" class="view-section">
+      <section class="px-3 pt-2 pb-2">
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-3.5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+              <span class="text-xs font-bold text-on-surface-variant">കൈവശമുള്ള ആകെ ക്യാഷ് (Net Cash)</span>
+            </div>
+            <button type="button" onclick="openCompanyModal()" class="inline-flex items-center gap-1 bg-surface-container-low px-2.5 py-1 rounded-full cursor-pointer">
+              <span class="material-symbols-outlined text-[14px] text-primary">edit</span>
+              <span class="text-[11px] text-primary font-bold">ഓപ്പണിംഗ് ക്യാഷ്</span>
+            </button>
+          </div>
+          <div>
+            <div id="cb-net-cash" class="font-numeric text-3xl font-bold text-on-surface tracking-tight">₹0</div>
+            <p id="cb-entry-count" class="text-xs text-on-surface-variant mt-0.5">0 ഇടപാടുകൾ</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="bg-surface-container-low rounded-lg p-2.5 flex flex-col gap-0.5">
+              <div class="flex items-center gap-1 text-secondary">
+                <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                <span class="text-[11px] font-bold">ആകെ വരവ് (Cash In)</span>
+              </div>
+              <span id="cb-total-in" class="font-numeric text-lg font-bold text-secondary">₹0</span>
+              <span id="cb-in-count" class="text-[11px] text-on-surface-variant">0 വരവുകൾ</span>
+            </div>
+            <div class="bg-error-container/40 rounded-lg p-2.5 flex flex-col gap-0.5">
+              <div class="flex items-center gap-1 text-error">
+                <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                <span class="text-[11px] font-bold">ആകെ ചെലവ് (Cash Out)</span>
+              </div>
+              <span id="cb-total-out" class="font-numeric text-lg font-bold text-error">₹0</span>
+              <span id="cb-out-count" class="text-[11px] text-on-surface-variant">0 ചെലവുകൾ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-3 pt-1 pb-2">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" onclick="filterCashbookMode('all', this)" class="cb-chip px-3 py-1.5 rounded-full text-xs bg-primary text-on-primary font-bold shadow-sm whitespace-nowrap cursor-pointer">എല്ലാം</button>
+          <button type="button" onclick="filterCashbookMode('cash', this)" class="cb-chip px-3 py-1.5 rounded-full text-xs bg-surface-container-low text-on-surface-variant whitespace-nowrap cursor-pointer">ക്യാഷ്</button>
+          <button type="button" onclick="filterCashbookMode('online', this)" class="cb-chip px-3 py-1.5 rounded-full text-xs bg-surface-container-low text-on-surface-variant whitespace-nowrap cursor-pointer">ഓൺലൈൻ / UPI</button>
+          <button type="button" onclick="filterCashbookMode('credit', this)" class="cb-chip px-3 py-1.5 rounded-full text-xs bg-surface-container-low text-on-surface-variant whitespace-nowrap cursor-pointer">ക്രെഡിറ്റ് / ചെക്ക്</button>
+        </div>
+      </section>
+
+      <section id="transactions-list-container" class="px-3 flex flex-col gap-2 pb-16"></section>
+    </div>
+
+    <!-- VIEW 3: ADD TRANSACTION FORM -->
+    <div id="view-add-transaction" class="view-section">
+      <div class="px-3 pt-2 pb-3">
+        <div class="grid grid-cols-2 p-1.5 bg-surface-container-high rounded-full gap-1.5">
+          <button id="btn-cash-in" onclick="setEntryType('in')" type="button" class="flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-secondary text-on-secondary shadow-sm transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+            <span class="text-sm font-bold">വരവ് / വാങ്ങിയത് (+)</span>
+          </button>
+          <button id="btn-cash-out" onclick="setEntryType('out')" type="button" class="flex items-center justify-center gap-1.5 py-2.5 rounded-full text-on-surface-variant transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+            <span class="text-sm font-bold">ചെലവ് / കൊടുത്തത് (-)</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="flex flex-col gap-4 px-3" onsubmit="event.preventDefault(); handleSaveTransaction();">
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col items-center justify-center text-center border border-outline-variant/30">
+          <span class="text-xs font-semibold text-on-surface-variant mb-1">തുക നൽകുക</span>
+          <div class="flex items-center justify-center gap-1 my-1">
+            <span id="amount-prefix" class="font-numeric text-3xl text-secondary font-bold">₹</span>
+            <input id="amount-input" inputmode="numeric" oninput="formatLiveAmount(this)" type="text" value="500" class="font-numeric text-3xl font-bold text-on-surface text-center bg-transparent outline-none max-w-[200px]"/>
+          </div>
+          <div class="flex items-center gap-1.5 mt-2 overflow-x-auto w-full justify-center py-1">
+            <button onclick="addAmount(100)" type="button" class="px-3 py-1 bg-surface-container rounded-full text-xs font-bold text-primary cursor-pointer">+100</button>
+            <button onclick="addAmount(500)" type="button" class="px-3 py-1 bg-surface-container rounded-full text-xs font-bold text-primary cursor-pointer">+500</button>
+            <button onclick="addAmount(1000)" type="button" class="px-3 py-1 bg-surface-container rounded-full text-xs font-bold text-primary cursor-pointer">+1,000</button>
+            <button onclick="addAmount(5000)" type="button" class="px-3 py-1 bg-surface-container rounded-full text-xs font-bold text-primary cursor-pointer">+5,000</button>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2 border border-outline-variant/30">
+          <div class="flex items-center justify-between">
+            <label for="tx-party-select" class="text-xs font-semibold text-on-surface-variant">കക്ഷിയെ തിരഞ്ഞെടുക്കുക</label>
+            <button onclick="openAddPartyModal()" type="button" class="flex items-center gap-1 text-xs text-primary font-bold cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">person_add</span>
+              <span>+ പുതിയ കക്ഷി</span>
+            </button>
+          </div>
+          <select id="tx-party-select" class="w-full p-3 bg-surface-container-low text-on-surface border border-outline-variant rounded-lg outline-none text-sm font-semibold cursor-pointer"></select>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2.5 border border-outline-variant/30">
+          <label class="text-xs font-semibold text-on-surface-variant">പേയ്‌മെന്റ് രീതി</label>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button id="mode-cash" onclick="setMode('cash')" type="button" class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-low text-on-surface-variant gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]">payments</span><span class="text-[11px]">ക്യാഷ്</span>
+            </button>
+            <button id="mode-upi" onclick="setMode('upi')" type="button" class="flex flex-col items-center justify-center p-2 rounded-lg bg-primary-fixed text-on-primary-fixed gap-1 font-bold shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span><span class="text-[11px]">UPI / QR</span>
+            </button>
+            <button id="mode-bank" onclick="setMode('bank')" type="button" class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-low text-on-surface-variant gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]">account_balance</span><span class="text-[11px]">ബാങ്ക്</span>
+            </button>
+            <button id="mode-cheque" onclick="setMode('cheque')" type="button" class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-low text-on-surface-variant gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[11px]">കടം/ചെക്ക്</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 bg-surface-container-low px-3 py-2 rounded-lg">
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px]">tag</span>
+            <input id="tx-utr-input" class="bg-transparent text-xs text-on-surface w-full outline-none" placeholder="ബിൽ നമ്പർ / UTR നമ്പർ (നിർബന്ധമില്ല)" type="text"/>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2.5 border border-outline-variant/30">
+          <label class="text-xs font-semibold text-on-surface-variant">കുറിപ്പുകൾ (Remarks)</label>
+          <div class="bg-surface-container-low p-2.5 rounded-lg">
+            <input id="tx-remarks-input" class="w-full bg-transparent text-sm text-on-surface outline-none" placeholder="വിവരങ്ങൾ ഇവിടെ എഴുതുക..." type="text"/>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button onclick="appendTag('വിൽപ്പന')" type="button" class="px-2.5 py-1 rounded-full bg-surface-container text-[11px] font-semibold text-on-surface cursor-pointer">വിൽപ്പന</button>
+            <button onclick="appendTag('പഴയ ബാലൻസ്')" type="button" class="px-2.5 py-1 rounded-full bg-secondary-container text-[11px] font-semibold text-on-secondary-container cursor-pointer">പഴയ ബാലൻസ്</button>
+            <button onclick="appendTag('അഡ്വാൻസ്')" type="button" class="px-2.5 py-1 rounded-full bg-surface-container text-[11px] font-semibold text-on-surface cursor-pointer">അഡ്വാൻസ്</button>
+            <button onclick="appendTag('ചെലവ്')" type="button" class="px-2.5 py-1 rounded-full bg-surface-container text-[11px] font-semibold text-on-surface cursor-pointer">ചെലവ്</button>
+          </div>
+        </div>
+
+        <button id="save-button" type="submit" class="w-full py-3.5 px-4 rounded-full bg-secondary text-on-secondary text-base font-bold flex items-center justify-center gap-2 shadow-md cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]">check_circle</span>
+          <span id="save-button-text">സേവ് ചെയ്യുക (₹ 500)</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- VIEW 4: REPORTS, BACKUP & DATA MANAGEMENT -->
+    <div id="view-reports" class="view-section">
+      <div class="flex flex-col gap-3 px-3 pt-2">
+        <div class="relative overflow-hidden bg-primary-container text-on-primary rounded-xl p-4 shadow-md">
+          <span class="text-xs font-bold text-on-primary-container">മൊത്തം ലാഭ-നഷ്ട വ്യത്യാസം (Net Delta)</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="rep-net-delta" class="font-numeric text-3xl font-bold tracking-tight">₹0</span>
+          </div>
+          <span class="text-xs text-on-primary-container">നിങ്ങളുടെ ഫോണിലെ കണക്കുകൾ പ്രകാരം</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/30">
+            <span class="text-xs font-semibold text-outline">ആകെ വരവ്</span>
+            <div id="rep-total-in" class="font-numeric text-xl font-bold text-secondary mt-1">₹0</div>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/30">
+            <span class="text-xs font-semibold text-outline">ആകെ ചെലവ്</span>
+            <div id="rep-total-out" class="font-numeric text-xl font-bold text-error mt-1">₹0</div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2 border border-outline-variant/30">
+          <h3 class="text-sm font-bold text-on-surface">ബാലൻസ് സംഗ്രഹം</h3>
+          <div class="flex justify-between py-2 border-b border-outline-variant text-sm">
+            <span class="text-on-surface-variant">കസ്റ്റമേഴ്സിൽ നിന്ന് കിട്ടാനുള്ളത്</span>
+            <span id="rep-you-get" class="font-numeric font-bold text-secondary">₹0</span>
+          </div>
+          <div class="flex justify-between py-2 text-sm">
+            <span class="text-on-surface-variant">സപ്ലയേഴ്സിന് കൊടുക്കാനുള്ളത്</span>
+            <span id="rep-you-give" class="font-numeric font-bold text-error">₹0</span>
+          </div>
+        </div>
+
+        <!-- Backup & Restore Section (ഫോൺ മാറുമ്പോൾ ഡാറ്റ നഷ്ടപ്പെടാതിരിക്കാൻ) -->
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2.5 border border-outline-variant/30">
+          <h3 class="text-sm font-bold text-on-surface">ഡാറ്റ സുരക്ഷ (Backup & Restore)</h3>
+          <p class="text-[11px] text-on-surface-variant">ഫോൺ മാറുകയോ ബ്രൗസർ ക്ലിയർ ചെയ്യുകയോ ചെയ്യുന്നതിന് മുമ്പ് നിങ്ങളുടെ കണക്കുകൾ ബാക്കപ്പ് ചെയ്തു വെക്കുക.</p>
+          
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="downloadBackupJSON()" class="py-3 px-3 rounded-xl bg-secondary-container/50 text-secondary text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">cloud_download</span>
+              <span>ബാക്കപ്പ് എടുക്കുക</span>
+            </button>
+            <label class="py-3 px-3 rounded-xl bg-primary-container/50 text-on-primary-container text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+              <span>ബാക്കപ്പ് തിരികെ എടുക്കുക</span>
+              <input type="file" accept=".json" onchange="restoreBackupJSON(event)" class="hidden"/>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2.5 border border-outline-variant/30">
+          <h3 class="text-sm font-bold text-on-surface">റിപ്പോർട്ടുകളും മറ്റു സേവനങ്ങളും</h3>
+          
+          <button type="button" onclick="exportToCSV()" class="w-full py-3 px-4 rounded-xl bg-surface-container-high text-secondary text-sm font-bold flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined">download</span> സ്റ്റേറ്റ്‌മെന്റ് ഡൗൺലോഡ് (Excel/CSV)</span>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="openCompanyModal()" class="w-full py-3 px-4 rounded-xl bg-surface-container-high text-on-surface text-sm font-semibold flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary">storefront</span> സ്ഥാപനത്തിന്റെ പേരും ഓപ്പണിംഗ് ക്യാഷും</span>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="openDonationModal(true)" class="w-full py-3 px-4 rounded-xl bg-tertiary-container/30 text-tertiary text-sm font-bold flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined">volunteer_activism</span> ആപ്പ് മെയിന്റനൻസ് സംഭാവന നൽകുക</span>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="confirmClearAllData()" class="w-full py-3 px-4 rounded-xl bg-error-container text-on-error-container text-sm font-semibold flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-error">delete_forever</span> എല്ലാ വിവരങ്ങളും നീക്കം ചെയ്യുക (Reset)</span>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- WHATSAPP SMART PASTE MODAL -->
+  <div id="wa-paste-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-secondary/50 rounded-2xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-[24px]">content_paste_go</span>
+          <h3 class="text-base font-bold text-on-surface">WhatsApp കണക്ക് ചേർക്കുക</h3>
+        </div>
+        <button type="button" onclick="closeWhatsAppPasteModal()" class="text-on-surface-variant cursor-pointer">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <p class="text-xs text-on-surface-variant leading-relaxed">
+        WhatsApp-ൽ എഴുതിയ പേരും തുകയും താഴെ പേസ്റ്റ് ചെയ്യുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക:<br/>
+        <span class="text-secondary font-semibold">ഉദാ: "അൽ-മദീന 500" അല്ലെങ്കിൽ "റിയാസ് 1200 കൊടുത്തു"</span>
+      </p>
+
+      <textarea id="wa-paste-input" rows="3" placeholder="ഇവിടെ പേസ്റ്റ് ചെയ്യുക..." class="w-full p-3 rounded-xl bg-surface-container-low text-on-surface border border-outline-variant outline-none text-sm"></textarea>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="pasteFromClipboardDirect()" class="flex-1 py-2.5 px-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">content_paste</span> ക്ലിപ്പ്ബോർഡ് പേസ്റ്റ്
+        </button>
+        <button type="button" onclick="submitWhatsAppPaste()" class="flex-1 py-2.5 px-3 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span> തുടരുക
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTY STATEMENT MODAL -->
+  <div id="statement-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 w-full max-w-md max-h-[85vh] flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+        <div>
+          <h3 id="stmt-party-name" class="text-base font-bold text-on-surface">കക്ഷിയുടെ പേര്</h3>
+          <p id="stmt-party-bal" class="text-xs font-bold text-secondary">ബാലൻസ്: ₹0</p>
+        </div>
+        <button type="button" onclick="closeStatementModal()" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="stmt-tx-list" class="flex-1 overflow-y-auto space-y-2 py-1"></div>
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+        <button type="button" id="stmt-wa-btn" class="py-2.5 px-3 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">share</span> WhatsApp ഓർമ്മപ്പെടുത്തൽ
+        </button>
+        <button type="button" id="stmt-add-tx-btn" class="py-2.5 px-3 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">add</span> പുതിയ ഇടപാട്
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PARTY MODAL -->
+  <div id="party-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 w-full max-w-sm shadow-xl flex flex-col gap-3">
+      <h3 id="party-modal-title" class="text-lg font-bold text-on-surface">പുതിയ കക്ഷിയെ ചേർക്കുക</h3>
+      <input id="edit-party-id" type="hidden" value=""/>
+      
+      <div class="flex flex-col gap-1">
+        <label class="text-xs text-on-surface-variant font-semibold">പേര് / സ്ഥാപനത്തിന്റെ പേര്</label>
+        <input id="new-party-name" type="text" placeholder="ഉദാ: അൽ-മദീന സൂപ്പർമാർക്കറ്റ്" class="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant outline-none text-sm"/>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs text-on-surface-variant font-semibold">ഫോൺ നമ്പർ (WhatsApp നമ്പർ)</label>
+        <input id="new-party-phone" type="tel" placeholder="ഉദാ: 9847000000" class="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant outline-none text-sm"/>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div class="flex flex-col gap-1">
+          <label class="text-xs text-on-surface-variant font-semibold">വിഭാഗം</label>
+          <select id="new-party-type" class="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant outline-none text-xs">
+            <option value="customer">കസ്റ്റമർ (Customer)</option>
+            <option value="supplier">സപ്ലയർ (Supplier)</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-xs text-on-surface-variant font-semibold">ബാലൻസ് രീതി</label>
+          <select id="new-party-bal-type" class="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant outline-none text-xs">
+            <option value="get">കിട്ടാനുള്ളത് (+)</option>
+            <option value="give">കൊടുക്കാനുള്ളത് (-)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs text-on-surface-variant font-semibold">നിലവിലുള്ള ബാലൻസ് തുക (₹)</label>
+        <input id="new-party-bal" type="number" placeholder="0" class="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant outline-none text-sm"/>
+      </div>
+
+      <div class="flex gap-2 mt-2">
+        <button type="button" onclick="closeAddPartyModal()" class="flex-1 py-2.5 rounded-lg bg-surface-container text-on-surface text-sm cursor-pointer">റദ്ദാക്കുക</button>
+        <button type="button" id="btn-save-party" onclick="submitPartyForm()" class="flex-1 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-bold cursor-pointer">സേവ് ചെയ്യുക</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT COMPANY & RESET DATA MODAL -->
+  <div id="company-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 w-full max-w-sm shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-on-surface">സ്ഥാപനത്തിന്റെ വിവരങ്ങൾ</h3>
+        <button type="button" onclick="closeCompanyModal()" class="text-on-surface-variant cursor-pointer"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs text-on-surface-variant font-semibold">സ്ഥാപനത്തിന്റെ / കടയുടെ പേര്</label>
+        <input id="input-company-name" type="text" placeholder="നിങ്ങളുടെ ബിസിനസ് പേര് നൽകുക" class="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant outline-none text-sm"/>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs text-on-surface-variant font-semibold">ഓപ്പണിംഗ് ക്യാഷ് (Opening Cash ₹)</label>
+        <input id="input-opening-cash" type="number" placeholder="0" class="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant outline-none text-sm"/>
+      </div>
+
+      <button type="button" id="btn-save-company" onclick="saveCompanySettings()" class="w-full py-3 rounded-lg bg-secondary text-on-secondary text-sm font-bold cursor-pointer">
+        വിവരങ്ങൾ സേവ് ചെയ്യുക
+      </button>
+
+      <div class="border-t border-outline-variant pt-3 flex flex-col gap-2">
+        <span class="text-xs text-error font-bold">ഡാറ്റ നീക്കം ചെയ്യാൻ</span>
+        <button type="button" id="btn-clear-all" onclick="confirmClearAllData()" class="w-full py-2.5 rounded-lg bg-error-container text-on-error-container text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">delete_forever</span>
+          <span>എല്ലാ കക്ഷികളെയും ഇടപാടുകളും നീക്കം ചെയ്യുക</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY DONATION POPUP MODAL -->
+  <div id="donation-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border-2 border-tertiary/50 rounded-2xl p-5 w-full max-w-sm shadow-2xl flex flex-col items-center text-center gap-3 relative">
+      <button type="button" onclick="dismissDonationModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+      
+      <div class="w-14 h-14 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center mt-1 animate-bounce">
+        <span class="material-symbols-outlined text-[32px]">volunteer_activism</span>
+      </div>
+
+      <h3 class="text-lg font-bold text-on-surface">ഒരു ചെറിയ കൈത്താങ്ങ് നൽകാമോ? ❤️</h3>
+      
+      <p class="text-xs text-on-surface-variant leading-relaxed">
+        ഈ ക്യാഷ് ബുക്ക് ആപ്പ് പൂർണ്ണമായും സൗജന്യമായാണ് നിങ്ങൾക്ക് ലഭിക്കുന്നത്. 
+        <span class="text-tertiary font-semibold">ഈ ആപ്പിന്റെ മെയിന്റനൻസിന് വേണ്ടി നിങ്ങൾക്ക് കഴിയുന്ന ഒരു ചെറിയ തുക സംഭാവന ചെയ്യുക.</span>
+      </p>
+
+      <div class="w-full flex flex-col gap-2 mt-2">
+        <a id="donation-action-link" href="https://muhammedamanulla.netlify.app/" target="_blank" onclick="dismissDonationModal()" class="w-full py-3 px-4 rounded-xl bg-tertiary text-on-tertiary text-sm font-bold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-[20px]">favorite</span>
+          <span>ഇപ്പോൾ സംഭാവന ചെയ്യുക (Donate Now)</span>
+        </a>
+        <button type="button" onclick="dismissDonationModal()" class="w-full py-2 text-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+          പിന്നീട് ചെയ്യാം (അടുത്ത ആഴ്ച ഓർമ്മിപ്പിക്കുക)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-inverse-surface text-inverse-on-surface rounded-xl shadow-lg text-xs font-semibold flex items-center gap-1.5 opacity-0 pointer-events-none transition-opacity duration-200">
+    <span class="material-symbols-outlined text-secondary-fixed text-[18px]">check_circle</span>
+    <span id="toast-text">വിവരങ്ങൾ പുതുക്കി!</span>
+  </div>
+
+  <!-- FLOATING "+ CASH IN / - CASH OUT" PILL -->
+  <div id="floating-cash-btns" class="fixed bottom-16 inset-x-0 z-30 px-3 pb-1.5 pointer-events-none">
+    <div class="max-w-md mx-auto flex items-center gap-2.5 pointer-events-auto shadow-lg p-1 bg-surface-container-lowest/95 backdrop-blur-xl rounded-full border border-outline-variant/40">
+      <button type="button" onclick="openAddTransaction('in')" class="flex-1 h-11 flex items-center justify-center gap-1 rounded-full bg-secondary text-on-secondary text-sm font-bold cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]">arrow_downward</span><span>+ വരവ് (In)</span>
+      </button>
+      <button type="button" onclick="openAddTransaction('out')" class="flex-1 h-11 flex items-center justify-center gap-1 rounded-full bg-error text-on-error text-sm font-bold cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]">arrow_upward</span><span>- ചെലവ് (Out)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CLEAN SINGLE BOTTOM NAVIGATION BAR -->
+  <nav id="bottom-nav" class="fixed bottom-0 w-full z-40 bg-surface/95 backdrop-blur-xl border-t border-outline-variant/30">
+    <div class="flex justify-around items-center h-16 px-2 max-w-2xl mx-auto">
+      <button type="button" onclick="switchView('cashbook')" id="nav-cashbook" class="nav-btn flex flex-col items-center justify-center gap-0.5 min-w-[60px] min-h-[44px] text-on-surface-variant cursor-pointer">
+        <span class="material-symbols-outlined text-[22px]">book_2</span>
+        <span class="text-[11px]">ക്യാഷ്ബുക്ക്</span>
+      </button>
+      <button type="button" onclick="switchView('parties')" id="nav-parties" class="nav-btn flex flex-col items-center justify-center gap-0.5 min-w-[60px] min-h-[44px] text-primary font-bold cursor-pointer">
+        <span class="material-symbols-outlined text-[22px]">groups</span>
+        <span class="text-[11px]">കക്ഷികൾ</span>
+      </button>
+      <button type="button" onclick="switchView('reports')" id="nav-reports" class="nav-btn flex flex-col items-center justify-center gap-0.5 min-w-[60px] min-h-[44px] text-on-surface-variant cursor-pointer">
+        <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+        <span class="text-[11px]">റിപ്പോർട്ടുകൾ</span>
+      </button>
+      <button type="button" onclick="openSupport()" class="flex flex-col items-center justify-center gap-0.5 min-w-[60px] min-h-[44px] text-secondary font-semibold cursor-pointer">
+        <span class="material-symbols-outlined text-[22px]">support_agent</span>
+        <span class="text-[11px]">സഹായം</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const DONATION_URL = 'https://muhammedamanulla.netlify.app/';
+    const SUPPORT_URL = 'https://muhammedamanulla.netlify.app/';
+    const STORAGE_KEY = 'ente_pattu_book_local_db_v1';
+
+    let db = {
+      settings: { companyName: 'എന്റെ പറ്റ് ബുക്ക്', openingCash: 0 },
+      parties: [],
+      transactions: []
+    };
+
+    let activePartyTab = 'all';
+    let activeCashbookMode = 'all';
+    let currentEntryType = 'in';
+    let currentPaymentMode = 'upi';
+    let rawAmount = 500;
+    let deferredInstallPrompt = null;
+
+    // --- LOCAL STORAGE ENGINE (ഫോണിൽ തന്നെ ഡാറ്റ സൂക്ഷിക്കുന്നു) ---
+    function loadLocalDB() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          db.settings = parsed.settings || { companyName: 'എന്റെ പറ്റ് ബുക്ക്', openingCash: 0 };
+          db.parties = parsed.parties || [];
+          db.transactions = parsed.transactions || [];
+        }
+      } catch (e) {
+        console.error('Storage read error', e);
+      }
+      renderAll();
+    }
+
+    function saveLocalDB() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        showToast('സ്റ്റോറേജ് നിറഞ്ഞിരിക്കുന്നു! ദയവായി ബാക്കപ്പ് എടുക്കുക.');
+      }
+      renderAll();
+    }
+
+    function calculateSummary() {
+      let totalYouWillGet = 0;
+      let totalYouWillGive = 0;
+      let customerCount = 0;
+      let supplierCount = 0;
+
+      db.parties.forEach(function(p) {
+        if (p.type === 'supplier') supplierCount++;
+        else customerCount++;
+
+        if (p.balance > 0) totalYouWillGet += Number(p.balance);
+        if (p.balance < 0) totalYouWillGive += Math.abs(Number(p.balance));
+      });
+
+      let totalCashIn = 0;
+      let totalCashOut = 0;
+      let inCount = 0;
+      let outCount = 0;
+
+      db.transactions.forEach(function(tx) {
+        if (tx.type === 'in') {
+          totalCashIn += Number(tx.amount);
+          inCount++;
+        } else {
+          totalCashOut += Number(tx.amount);
+          outCount++;
+        }
+      });
+
+      const openingCash = Number(db.settings.openingCash) || 0;
+      return {
+        totalYouWillGet: totalYouWillGet,
+        totalYouWillGive: totalYouWillGive,
+        customerCount: customerCount,
+        supplierCount: supplierCount,
+        totalCashIn: totalCashIn,
+        totalCashOut: totalCashOut,
+        inCount: inCount,
+        outCount: outCount,
+        netCashInHand: openingCash + totalCashIn - totalCashOut
+      };
+    }
+
+    function formatINR(val) {
+      return '₹' + Math.abs(Number(val) || 0).toLocaleString('en-IN');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(function() {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // --- BACKUP & RESTORE FUNCTIONS ---
+    function downloadBackupJSON() {
+      const backupPayload = {
+        appName: 'Ente Pattu Book',
+        exportedAt: new Date().toISOString(),
+        data: db
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ente_Pattu_Book_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      showToast('ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്തു!');
+    }
+
+    function restoreBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const restoredData = parsed.data ? parsed.data : parsed;
+          if (restoredData && Array.isArray(restoredData.parties) && Array.isArray(restoredData.transactions)) {
+            if (confirm('നിലവിലുള്ള കണക്കുകൾക്ക് പകരം ഈ ബാക്കപ്പ് ഫയലിലെ വിവരങ്ങൾ ചേർക്കണമോ?')) {
+              db = restoredData;
+              saveLocalDB();
+              showToast('ബാക്കപ്പ് വിജയകരമായി തിരികെ എടുത്തു!');
+            }
+          } else {
+            showToast('തെറ്റായ ബാക്കപ്പ് ഫയൽ ആണ്!');
+          }
+        } catch (err) {
+          showToast('ഫയൽ വായിക്കാൻ സാധിച്ചില്ല!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // --- WHATSAPP SMART PASTE FUNCTIONS ---
+    function openWhatsAppPasteModal() {
+      document.getElementById('wa-paste-input').value = '';
+      document.getElementById('wa-paste-modal').classList.remove('hidden');
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function(clipText) {
+          if (clipText && clipText.trim().length > 0 && clipText.trim().length < 200) {
+            document.getElementById('wa-paste-input').value = clipText.trim();
+          }
+        }).catch(function() {});
+      }
+    }
+
+    function closeWhatsAppPasteModal() {
+      document.getElementById('wa-paste-modal').classList.add('hidden');
+    }
+
+    function pasteFromClipboardDirect() {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function(clipText) {
+          if (clipText) {
+            document.getElementById('wa-paste-input').value = clipText.trim();
+          } else {
+            showToast('ക്ലിപ്പ്ബോർഡിൽ ടെക്സ്റ്റ് ഒന്നുമില്ല');
+          }
+        }).catch(function() {
+          showToast('ബോക്സിൽ ലോങ്ങ് പ്രസ്സ് ചെയ്ത് പേസ്റ്റ് ചെയ്യുക');
+        });
+      }
+    }
+
+    function submitWhatsAppPaste() {
+      const text = document.getElementById('wa-paste-input').value.trim();
+      if (!text) return showToast('ദയവായി പേരും തുകയും നൽകുക');
+      closeWhatsAppPasteModal();
+      processWhatsAppText(text);
+    }
+
+    function processWhatsAppText(text) {
+      const numMatch = text.match(/(\d+(?:,\d+)*(?:\.\d+)?)/);
+      const extractedAmount = numMatch ? parseInt(numMatch[0].replace(/,/g, ''), 10) : 0;
+
+      const lower = text.toLowerCase();
+      let detectedType = 'in';
+      if (lower.includes('കൊടുത്തു') || lower.includes('ചെലവ്') || lower.includes('give') || lower.includes('out') || lower.includes('paid') || lower.includes('-')) {
+        detectedType = 'out';
+      }
+
+      let cleanName = text
+        .replace(/(\d+(?:,\d+)*(?:\.\d+)?)/g, '')
+        .replace(/(₹|rs\.?|inr|വരവ്|ചെലവ്|കൊടുത്തു|കിട്ടി|varavu|chelavu|koduthu|kitti|in|out|paid|\+|\-)/gi, '')
+        .trim();
+
+      openAddTransaction(detectedType);
+
+      if (extractedAmount > 0) {
+        rawAmount = extractedAmount;
+        updateAmountDisplay();
+      }
+
+      if (cleanName) {
+        const sel = document.getElementById('tx-party-select');
+        const matchedParty = db.parties.find(function(p) {
+          return p.name.toLowerCase().includes(cleanName.toLowerCase()) || cleanName.toLowerCase().includes(p.name.toLowerCase());
+        });
+
+        if (matchedParty) {
+          sel.value = matchedParty.name;
+        } else {
+          const tempOpt = document.createElement('option');
+          tempOpt.value = cleanName;
+          tempOpt.textContent = cleanName + ' (പുതിയത്)';
+          sel.appendChild(tempOpt);
+          sel.value = cleanName;
+        }
+        document.getElementById('tx-remarks-input').value = 'WhatsApp: ' + text;
+      }
+
+      showToast('വിവരങ്ങൾ ചേർത്തു! പരിശോധിച്ച ശേഷം സേവ് ചെയ്യുക.');
+    }
+
+    // --- WEEKLY DONATION TRIGGER ---
+    function checkWeeklyDonationTrigger() {
+      try {
+        const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+        const lastShown = localStorage.getItem('pattu_book_donation_last_shown');
+        const now = Date.now();
+        if (!lastShown || (now - Number(lastShown)) >= SEVEN_DAYS_MS) {
+          setTimeout(function() {
+            openDonationModal(false);
+          }, 2500);
+        }
+      } catch (e) {}
+    }
+
+    function openDonationModal(isManual) {
+      const linkEl = document.getElementById('donation-action-link');
+      if (linkEl) linkEl.href = DONATION_URL;
+      document.getElementById('donation-modal').classList.remove('hidden');
+      if (!isManual) {
+        try { localStorage.setItem('pattu_book_donation_last_shown', String(Date.now())); } catch (e) {}
+      }
+    }
+
+    function dismissDonationModal() {
+      try { localStorage.setItem('pattu_book_donation_last_shown', String(Date.now())); } catch (e) {}
+      document.getElementById('donation-modal').classList.add('hidden');
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(function(s) {
+        s.classList.remove('active');
+      });
+      const targetView = document.getElementById('view-' + viewName);
+      if (targetView) targetView.classList.add('active');
+
+      const isTx = viewName === 'add-transaction';
+      document.getElementById('main-header').classList.toggle('hidden', isTx);
+      document.getElementById('tx-header').classList.toggle('hidden', !isTx);
+      document.getElementById('floating-cash-btns').classList.toggle('hidden', isTx);
+      document.getElementById('bottom-nav').classList.toggle('hidden', isTx);
+
+      document.getElementById('main-content').className = isTx
+        ? 'flex-1 flex flex-col relative w-full pt-20 pb-12 bg-surface max-w-2xl mx-auto'
+        : 'flex-1 flex flex-col relative w-full pt-28 pb-36 bg-surface max-w-2xl mx-auto';
+
+      document.querySelectorAll('.nav-btn').forEach(function(btn) {
+        btn.classList.remove('text-primary', 'font-bold');
+        btn.classList.add('text-on-surface-variant');
+      });
+      const activeNav = document.getElementById('nav-' + viewName);
+      if (activeNav) {
+        activeNav.classList.add('text-primary', 'font-bold');
+        activeNav.classList.
